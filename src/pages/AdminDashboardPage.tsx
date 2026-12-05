@@ -423,6 +423,16 @@ export function AdminDashboardPage() {
     prodPage * PROD_PAGE_SIZE
   );
 
+  const liveActiveSessions = useMemo(
+    () =>
+      visitorSessions.filter((s) => {
+        const state = getVisitorPresenceState(s, visitorClockNow);
+        return state === 'active' || state === 'idle';
+      }),
+    [visitorSessions, visitorClockNow]
+  );
+  const liveActiveCount = liveActiveSessions.length;
+
   // Loading state
   if (!authReady) {
     return (
@@ -665,16 +675,6 @@ export function AdminDashboardPage() {
       </div>
     );
   }
-
-  const liveActiveSessions = useMemo(
-    () =>
-      visitorSessions.filter((s) => {
-        const state = getVisitorPresenceState(s, visitorClockNow);
-        return state === 'active' || state === 'idle';
-      }),
-    [visitorSessions, visitorClockNow]
-  );
-  const liveActiveCount = liveActiveSessions.length;
 
   // Authorized Admin Dashboard
   const sidebarItems: Array<{ key: AdminTab; label: string; icon: React.ReactNode; badge?: number }> = [
