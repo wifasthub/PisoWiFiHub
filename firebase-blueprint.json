@@ -1,0 +1,381 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Affiliate product listing with pricing, platform, tracking, and SEO metadata.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 180, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "specifications": { "type": "array" },
+        "images": { "type": "array" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subcategory": { "type": "string", "maxLength": 100 },
+        "regularPrice": { "type": "number" },
+        "discountedPrice": { "type": "number" },
+        "discountPercentage": { "type": "number" },
+        "merchantName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "affiliatePlatform": { "type": "string", "enum": ["Shopee", "Lazada", "Amazon", "Other"] },
+        "affiliateUrl": { "type": "string", "minLength": 10, "maxLength": 1000, "pattern": "^https://.*" },
+        "originalUrl": { "type": "string", "maxLength": 1000 },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "availability": { "type": "string", "enum": ["in_stock", "limited_stock", "out_of_stock", "preorder"] },
+        "featured": { "type": "boolean" },
+        "trending": { "type": "boolean" },
+        "isDeal": { "type": "boolean" },
+        "dealExpiresAt": { "type": "string", "maxLength": 40 },
+        "published": { "type": "boolean" },
+        "publishAt": { "type": "string", "maxLength": 40 },
+        "clickCount": { "type": "integer" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "seoKeywords": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "slug",
+        "description",
+        "specifications",
+        "images",
+        "category",
+        "regularPrice",
+        "discountedPrice",
+        "discountPercentage",
+        "merchantName",
+        "affiliatePlatform",
+        "affiliateUrl",
+        "availability",
+        "featured",
+        "trending",
+        "isDeal",
+        "published",
+        "clickCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category definition with sort order and media.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "iconName": { "type": "string", "maxLength": 50 },
+        "order": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "order", "active", "createdAt", "updatedAt"]
+    },
+    "AffiliatePlatform": {
+      "title": "AffiliatePlatform",
+      "description": "Approved affiliate platform configuration and redirect domain allowlist.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "approvedDomains": { "type": "array" },
+        "defaultMerchant": { "type": "string", "maxLength": 120 },
+        "disclosureNote": { "type": "string", "maxLength": 400 },
+        "active": { "type": "boolean" },
+        "clickCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "approvedDomains", "active", "clickCount", "createdAt", "updatedAt"]
+    },
+    "ClickEvent": {
+      "title": "ClickEvent",
+      "description": "Recorded affiliate link click event.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 100 },
+        "platform": { "type": "string", "enum": ["Shopee", "Lazada", "Amazon", "Other"] },
+        "merchantName": { "type": "string", "maxLength": 120 },
+        "referrer": { "type": "string", "maxLength": 500 },
+        "sourcePage": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "platform", "merchantName", "createdAt"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Buying guide, review, or editorial blog post.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 200, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "excerpt": { "type": "string", "maxLength": 600 },
+        "content": { "type": "string", "minLength": 10, "maxLength": 30000 },
+        "type": { "type": "string", "enum": ["guide", "blog", "review"] },
+        "category": { "type": "string", "maxLength": 100 },
+        "coverImage": { "type": "string", "maxLength": 1000 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "relatedProductIds": { "type": "array" },
+        "published": { "type": "boolean" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "seoKeywords": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "excerpt", "content", "type", "published", "createdAt", "updatedAt"]
+    },
+    "HomepageSection": {
+      "title": "HomepageSection",
+      "description": "Admin-configurable homepage section metadata, ordering, and visibility.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 400 },
+        "order": { "type": "integer" },
+        "visible": { "type": "boolean" },
+        "filterCategory": { "type": "string", "maxLength": 100 },
+        "maxItems": { "type": "integer" },
+        "featuredProductIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "title", "order", "visible", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Promotional banner configurable in the admin dashboard.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "ctaText": { "type": "string", "maxLength": 60 },
+        "ctaUrl": { "type": "string", "maxLength": 300 },
+        "placement": { "type": "string", "enum": ["top", "mid", "deals"] },
+        "active": { "type": "boolean" },
+        "order": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "placement", "active", "order", "updatedAt"]
+    },
+    "NavItem": {
+      "title": "NavItem",
+      "description": "Header navigation menu item.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "path": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "order": { "type": "integer" },
+        "visible": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["label", "path", "order", "visible", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global site branding, hero, SEO defaults, disclosure, and footer settings.",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "faviconUrl": { "type": "string", "maxLength": 1000 },
+        "contactEmail": { "type": "string", "maxLength": 120 },
+        "currencySymbol": { "type": "string", "maxLength": 10 },
+        "currencyCode": { "type": "string", "maxLength": 10 },
+        "heroTitle": { "type": "string", "maxLength": 200 },
+        "heroSubtitle": { "type": "string", "maxLength": 400 },
+        "heroImageUrl": { "type": "string", "maxLength": 1000 },
+        "heroButtonText": { "type": "string", "maxLength": 60 },
+        "heroButtonUrl": { "type": "string", "maxLength": 200 },
+        "affiliateDisclosure": { "type": "string", "maxLength": 2000 },
+        "seoDefaultTitle": { "type": "string", "maxLength": 160 },
+        "seoDefaultDescription": { "type": "string", "maxLength": 320 },
+        "footerContent": { "type": "string", "maxLength": 1000 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "youtubeUrl": { "type": "string", "maxLength": 300 },
+        "tiktokUrl": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteName", "tagline", "contactEmail", "currencySymbol", "currencyCode", "heroTitle", "heroSubtitle", "heroButtonText", "heroButtonUrl", "affiliateDisclosure", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account metadata with strict role and status fields.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["customer", "editor", "admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authoritative admin authorization record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "editor"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "active", "createdAt", "updatedAt"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Immutable administrative audit log entry.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetType", "summary", "createdAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Newsletter subscription email entry.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "source": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Visitor inquiry submitted via Contact Us page.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["new", "reviewed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Editorial and verified product review managed by admin.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 180 },
+        "reviewerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "rating": { "type": "number" },
+        "pros": { "type": "string", "maxLength": 800 },
+        "cons": { "type": "string", "maxLength": 800 },
+        "verdict": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "reviewerName", "rating", "verdict", "published", "createdAt", "updatedAt"]
+    },
+    "VisitorSession": {
+      "title": "VisitorSession",
+      "description": "Anonymous storefront visitor presence session for real-time admin monitoring.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "currentPath": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "pageTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "deviceType": { "type": "string", "enum": ["Desktop", "Mobile", "Tablet"] },
+        "referrerHost": { "type": "string", "maxLength": 120 },
+        "screenLabel": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["active", "idle", "offline"] },
+        "pageViews": { "type": "integer" },
+        "enteredAt": { "type": "string", "format": "date-time" },
+        "lastSeenAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "currentPath", "pageTitle", "deviceType", "status", "pageViews", "enteredAt", "lastSeenAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalog of affiliate tech products."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Storefront product categories."
+    },
+    "/affiliatePlatforms/{platformId}": {
+      "schema": { "$ref": "#/entities/AffiliatePlatform" },
+      "description": "Approved affiliate merchant platforms and domains."
+    },
+    "/clicks/{clickId}": {
+      "schema": { "$ref": "#/entities/ClickEvent" },
+      "description": "Append-only affiliate click tracking log."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Buying guides, blog articles, and hardware reviews."
+    },
+    "/homepageSections/{sectionId}": {
+      "schema": { "$ref": "#/entities/HomepageSection" },
+      "description": "Configurable homepage layout sections."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Promotional banners."
+    },
+    "/navItems/{navId}": {
+      "schema": { "$ref": "#/entities/NavItem" },
+      "description": "Configurable top navigation items."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global site configuration document ('main')."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User account profiles with PII isolation."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authoritative admin authorization records."
+    },
+    "/adminLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminLog" },
+      "description": "Immutable administrative activity logs."
+    },
+    "/newsletterSubscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscription emails."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Visitor contact form messages."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Published product reviews."
+    },
+    "/visitorSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/VisitorSession" },
+      "description": "Real-time storefront visitor presence sessions readable only by admins."
+    }
+  }
+}

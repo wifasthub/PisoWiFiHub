@@ -1,0 +1,30 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isRootAdmin() {
+      return isSignedIn() && request.auth.token.email == 'wifasthub@gmail.com';
+    }
+
+    function isValidImageUpload() {
+      return request.resource != null
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp|gif|svg\\+xml)');
+    }
+
+    // Public storefront assets are readable by visitors; uploads are restricted to verified admins
+    match /public/{folder}/{allPaths=**} {
+      allow read: if folder in ['products', 'categories', 'articles', 'banners', 'branding'];
+      allow write: if folder in ['products', 'categories', 'articles', 'banners', 'branding']
+        && isRootAdmin()
+        && isValidImageUpload();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

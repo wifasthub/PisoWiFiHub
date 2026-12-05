@@ -1,0 +1,6 @@
+{
+  "name": "PisoWiFiHub PH",
+  "description": "Affordable Tech Finds. Better Deals. Discover budget-friendly Piso WiFi equipment, routers, ESP32 electronics, and vending machine components in the Philippines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

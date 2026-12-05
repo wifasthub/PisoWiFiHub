@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/#/</loc><changefreq>daily</changefreq></url>
+  <url><loc>/#/products</loc><changefreq>daily</changefreq></url>
+  <url><loc>/#/categories</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/#/deals</loc><changefreq>daily</changefreq></url>
+  <url><loc>/#/trending</loc><changefreq>daily</changefreq></url>
+  <url><loc>/#/featured</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/#/compare</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/#/reviews</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/#/guides</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/#/blog</loc><changefreq>weekly</changefreq></url>
+  <url><loc>/#/about</loc><changefreq>monthly</changefreq></url>
+  <url><loc>/#/contact</loc><changefreq>monthly</changefreq></url>
+</urlset>
